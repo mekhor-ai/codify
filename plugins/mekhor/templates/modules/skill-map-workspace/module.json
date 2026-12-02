@@ -1,0 +1,11 @@
+{
+  "id": "skill-map-workspace",
+  "label": "Map workspace",
+  "group": "Codebase & architecture",
+  "plugin": "core",
+  "default": true,
+  "requires": [
+    "architecture-map"
+  ],
+  "description": "/<prefix>-core:map-workspace builds the architecture map on a developer's machine, tests new patterns, and finds gaps to fix in the org profile."
+}

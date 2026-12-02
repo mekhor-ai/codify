@@ -1,0 +1,11 @@
+{
+  "id": "skill-implement-ticket",
+  "label": "Implement ticket",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "default": true,
+  "requires": [
+    "agent-code-reviewer"
+  ],
+  "description": "Ticket → clean branch → short interview → plan → one approval gate → test-first build → bounded verify loop. Leaves work uncommitted for review."
+}

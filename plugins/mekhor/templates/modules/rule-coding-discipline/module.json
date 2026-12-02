@@ -1,0 +1,8 @@
+{
+  "id": "rule-coding-discipline",
+  "label": "Coding discipline rule",
+  "group": "Conventions",
+  "plugin": "core",
+  "default": true,
+  "description": "Small, surgical, test-proven changes; no speculative code; comments explain why. Injected on every code edit."
+}

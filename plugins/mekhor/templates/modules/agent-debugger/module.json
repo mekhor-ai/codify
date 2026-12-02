@@ -1,0 +1,7 @@
+{
+  "id": "agent-debugger",
+  "label": "Debugger agent",
+  "group": "Agents",
+  "plugin": "core",
+  "description": "Hypothesis-driven root-cause analysis with evidence; never edits."
+}

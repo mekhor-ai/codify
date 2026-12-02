@@ -1,0 +1,11 @@
+{
+  "id": "core-mechanisms",
+  "label": "Shared mechanisms",
+  "group": "Foundation",
+  "plugin": [
+    "core",
+    "docs"
+  ],
+  "auto": true,
+  "description": "Config resolution, tracker and code-host adapters, and the untrusted-content rule every skill follows."
+}

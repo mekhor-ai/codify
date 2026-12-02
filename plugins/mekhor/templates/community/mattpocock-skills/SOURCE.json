@@ -1,0 +1,32 @@
+{
+  "source": "mattpocock-skills",
+  "repo": "https://github.com/mattpocock/skills",
+  "author": "Matt Pocock",
+  "licence": "MIT",
+  "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "pinnedAt": "2026-12-01",
+  "files": {
+    "LICENSE": "0e7ac423bf2c6e22",
+    "skills/grill-me/SKILL.md": "caaf8b8de1684f96",
+    "skills/grill-me/agents/openai.yaml": "c061e39c3e0f9d86",
+    "skills/grilling/SKILL.md": "a146842ed93ca43d",
+    "skills/grilling/agents/openai.yaml": "1411d7df7d99b7e6",
+    "skills/grill-with-docs/SKILL.md": "7de372c13488f1ee",
+    "skills/grill-with-docs/agents/openai.yaml": "94cd0ab161fb468a",
+    "skills/domain-modeling/ADR-FORMAT.md": "76f8be226ec34c6d",
+    "skills/domain-modeling/GLOSSARY-FORMAT.md": "479bb4d9cae0ef5c",
+    "skills/domain-modeling/SKILL.md": "7b925d7b1e341a2e",
+    "skills/domain-modeling/agents/openai.yaml": "f6bf2aa996c6e6f5",
+    "skills/improve-codebase-architecture/HTML-REPORT.md": "581e8bb5a521e46b",
+    "skills/improve-codebase-architecture/SKILL.md": "35b03a3db61e0f5a",
+    "skills/improve-codebase-architecture/agents/openai.yaml": "c8cb20f68ebf0edb",
+    "skills/codebase-design/DEEPENING.md": "f3dd099ce99289bd",
+    "skills/codebase-design/DESIGN-IT-TWICE.md": "c222ab5a82e04056",
+    "skills/codebase-design/SKILL.md": "2c20617f87ec8af6",
+    "skills/codebase-design/agents/openai.yaml": "edebc9e4fcfe1021",
+    "skills/tdd/SKILL.md": "5505d25bbaa8fc14",
+    "skills/tdd/agents/openai.yaml": "ea6f01cf1b8c06a4",
+    "skills/tdd/mocking.md": "3ceb807fdf4a47d6",
+    "skills/tdd/tests.md": "859f9e592c188fda"
+  }
+}

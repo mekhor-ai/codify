@@ -1,0 +1,8 @@
+{
+  "id": "skill-learn",
+  "label": "Learn",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "requires": ["knowledge"],
+  "description": "Turns lessons from real work into reviewed knowledge: collects proposals, shows the exact change, and opens a pull request on the org's marketplace repo."
+}

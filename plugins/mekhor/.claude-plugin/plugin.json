@@ -1,0 +1,22 @@
+{
+  "name": "mekhor",
+  "description": "mekhor AI | Codify. Generate your organisation's own Claude Code workflow. An onboarding interview (or a local dashboard) asks how your org works, how far AI should go, your stack, tools and architecture, then builds your marketplace of plugins: ticket-to-PR engineering workflows, BRD/FRD/tech-plan skills, stack conventions, safety hooks, an evidence-backed architecture map, and an optional branded Herdr workspace.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Arman Hussain",
+    "url": "https://www.linkedin.com/in/arman-hussain-a2a91b118"
+  },
+  "homepage": "https://github.com/mekhor-ai/codify",
+  "repository": "https://github.com/mekhor-ai/codify",
+  "keywords": [
+    "claude-code",
+    "workflow",
+    "sdlc",
+    "developer-tools",
+    "generator",
+    "architecture-map",
+    "code-review",
+    "any-language"
+  ],
+  "license": "MIT"
+}

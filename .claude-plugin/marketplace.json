@@ -1,0 +1,19 @@
+{
+  "name": "mekhor",
+  "owner": {
+    "name": "mekhor AI",
+    "url": "https://github.com/mekhor-ai"
+  },
+  "metadata": {
+    "description": "mekhor AI | Codify: answer a short onboarding and get your organisation's own Claude Code workflow plugins",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "mekhor",
+      "source": "./plugins/mekhor",
+      "description": "Onboard your organisation and generate its Claude Code marketplace: workflows, docs skills, stack conventions, safety hooks, architecture map, Herdr workspace.",
+      "version": "0.1.0"
+    }
+  ]
+}

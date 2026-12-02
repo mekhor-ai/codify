@@ -1,0 +1,7 @@
+{
+  "id": "knowledge",
+  "label": "Org knowledge",
+  "group": "Mechanisms",
+  "plugin": ["core", "docs"],
+  "description": "What code can't show: where work usually lands, who owns what, gotchas and domain terms. Seeded in onboarding, grown by people through reviewed pull requests."
+}

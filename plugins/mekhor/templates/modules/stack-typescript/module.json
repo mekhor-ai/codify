@@ -1,0 +1,33 @@
+{
+  "id": "stack-typescript",
+  "label": "TypeScript pack",
+  "group": "Stack packs",
+  "plugin": "stack",
+  "stack": "typescript",
+  "default": true,
+  "description": "TypeScript rules (types, components, tests) injected on edit, formatter after each edit, and a lint/debug-artifact check before Claude finishes.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "script": "format_ts.py",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "script": "verify_ts.py",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

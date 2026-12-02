@@ -1,0 +1,7 @@
+{
+  "id": "skill-write-tech-doc",
+  "label": "Write tech doc",
+  "group": "Product & docs workflows",
+  "plugin": "docs",
+  "description": "A short technical brief grounded in the code, published only after approval."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "skill-release-note",
+  "label": "Release note",
+  "group": "Product & docs workflows",
+  "plugin": "docs",
+  "description": "Writes the release note for delivered work from its tickets and merged PRs."
+}

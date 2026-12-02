@@ -1,0 +1,12 @@
+{
+  "source": "humanizer",
+  "repo": "https://github.com/blader/humanizer",
+  "author": "Siqi Chen",
+  "licence": "MIT",
+  "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "pinnedAt": "2026-12-01",
+  "files": {
+    "LICENSE": "4ac4810254ab36d4",
+    "skills/humanizer/SKILL.md": "3013910ef5433dab"
+  }
+}

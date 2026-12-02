@@ -1,0 +1,8 @@
+{
+  "id": "skill-setup",
+  "label": "Repo setup",
+  "group": "Foundation",
+  "plugin": "core",
+  "auto": true,
+  "description": "/<prefix>-core:setup detects a repo's stack and verify commands and writes .claude/<prefix>.json."
+}

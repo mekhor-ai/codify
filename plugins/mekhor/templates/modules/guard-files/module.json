@@ -1,0 +1,21 @@
+{
+  "id": "guard-files",
+  "label": "Protect secrets and lockfiles",
+  "group": "Safety hooks",
+  "plugin": "core",
+  "default": true,
+  "description": "Refuses edits to .env files, keys and credential files, and hand edits to lockfiles.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "script": "guard_files.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

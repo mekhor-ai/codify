@@ -1,0 +1,33 @@
+{
+  "id": "stack-python",
+  "label": "Python pack",
+  "group": "Stack packs",
+  "plugin": "stack",
+  "stack": "python",
+  "default": true,
+  "description": "Python rules (style, errors, tests) injected on edit, ruff format after each edit, and a lint/type/debug-artifact check before Claude finishes.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "script": "format_python.py",
+            "timeout": 20,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "script": "verify_python.py",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

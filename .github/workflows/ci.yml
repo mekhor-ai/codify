@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only: CI never needs to write to the repo, and pull requests from forks run untrusted code.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: node --test tests/
+        shell: bash
+
+  workflow-check:
+    name: workflow check (sample org)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Generate the sample org and check it against its answers
+        run: |
+          node plugins/mekhor/generator/cli.mjs decide tests/fixtures/sample.answers.json -o "$RUNNER_TEMP/profile.json"
+          node plugins/mekhor/generator/cli.mjs generate "$RUNNER_TEMP/profile.json" "$RUNNER_TEMP/out" --answers tests/fixtures/sample.answers.json

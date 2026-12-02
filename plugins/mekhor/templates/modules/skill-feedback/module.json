@@ -1,0 +1,8 @@
+{
+  "id": "skill-feedback",
+  "label": "Feedback",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "default": true,
+  "description": "Files a report about a skill or agent that misbehaved, against the org marketplace repo, so it gets fixed."
+}

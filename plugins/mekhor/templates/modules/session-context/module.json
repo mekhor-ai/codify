@@ -1,0 +1,21 @@
+{
+  "id": "session-context",
+  "label": "Session context",
+  "group": "Safety hooks",
+  "plugin": "core",
+  "default": true,
+  "description": "Tells Claude the branch, uncommitted changes and repo setup state when a session starts.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "script": "session_start.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "skill-explain-ticket",
+  "label": "Explain ticket",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "default": true,
+  "description": "Explains a ticket in plain words, where it lands in the codebase, and the open questions, before anyone starts."
+}

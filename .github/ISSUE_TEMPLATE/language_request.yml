@@ -1,0 +1,30 @@
+name: Language or framework
+description: Better support for a language, framework or architecture-map pattern.
+labels: [language]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every language already works through "Another language" in onboarding. A catalogue entry adds
+        a head start: detection, tooling choices, idioms and a formatter. Map patterns teach the
+        architecture map a framework's routes, events or tables.
+  - type: input
+    id: language
+    attributes:
+      label: Language or framework
+      placeholder: "Elixir / Phoenix"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What Codify should know
+      description: Files and build files to detect it by, the usual formatter and linter, idioms worth a rule, and (for the map) how routes, events or tables look in code, with a short example.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to add it myself (it's one entry in generator/stacks.mjs or the map's PACKS table)

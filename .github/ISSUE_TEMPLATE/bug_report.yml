@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in the generator, the dashboard or a generated plugin doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Onboarding (chat interview)
+        - Onboarding (dashboard)
+        - Generator or workflow check
+        - A generated skill or agent
+        - A generated hook
+        - Architecture map
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest answers file, command or prompt that shows it. Remove anything private (names, URLs, code).
+      render: shell
+  - type: textarea
+    id: check
+    attributes:
+      label: Workflow check output
+      description: If you generated a marketplace, paste the "Workflow check" summary (`cli.mjs verify <folder>`).
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Node 22, Python 3.12, Claude Code 2.x"

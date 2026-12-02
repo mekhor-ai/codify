@@ -1,0 +1,11 @@
+{
+  "id": "skill-pr-address",
+  "label": "Address PR comments",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "default": true,
+  "requires": [
+    "agent-code-reviewer"
+  ],
+  "description": "Reads review threads, fixes what's asked, answers questions, re-runs checks and replies on each thread."
+}

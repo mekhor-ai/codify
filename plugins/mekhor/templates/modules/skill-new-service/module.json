@@ -1,0 +1,10 @@
+{
+  "id": "skill-new-service",
+  "label": "New service",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "requires": [
+    "agent-code-reviewer"
+  ],
+  "description": "Starts a new service from the org's blueprint and reference repo: short interview, plan, one approval gate, test-first scaffold with every must-have, verify, then review."
+}

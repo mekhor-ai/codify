@@ -1,0 +1,11 @@
+{
+  "id": "skill-pr-open",
+  "label": "Open PR",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "default": true,
+  "requires": [
+    "agent-code-reviewer"
+  ],
+  "description": "Reviews the diff, runs the repo's checks, writes the description in the org's template, links the ticket and opens the PR."
+}

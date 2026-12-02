@@ -1,0 +1,7 @@
+{
+  "id": "rule-engineering-principles",
+  "label": "Engineering principles",
+  "group": "Rules",
+  "plugin": "core",
+  "description": "Language-agnostic good practice for every source file: clean code, SOLID, simple design, error handling, security, testing and observability. New code follows it; existing code keeps its own patterns."
+}

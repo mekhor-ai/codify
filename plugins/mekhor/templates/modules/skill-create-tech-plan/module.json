@@ -1,0 +1,10 @@
+{
+  "id": "skill-create-tech-plan",
+  "label": "Create tech plan",
+  "group": "Product & docs workflows",
+  "plugin": "docs",
+  "requires": [
+    "architecture-map"
+  ],
+  "description": "Architect's cross-repo plan: contracts, decisions, rollout order, and one work package per impacted repo."
+}

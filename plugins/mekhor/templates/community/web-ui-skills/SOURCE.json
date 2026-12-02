@@ -1,0 +1,18 @@
+{
+  "source": "web-ui-skills",
+  "repo": "https://github.com/anthropics/skills",
+  "author": "Anthropic",
+  "licence": "Apache-2.0",
+  "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "pinnedAt": "2026-12-01",
+  "files": {
+    "skills/frontend-design/LICENSE.txt": "0d542e0c8804e39a",
+    "skills/frontend-design/SKILL.md": "d91970639e9f5c37",
+    "skills/webapp-testing/LICENSE.txt": "bc6b3af2f331cbc7",
+    "skills/webapp-testing/SKILL.md": "51b7349e77ec63b7",
+    "skills/webapp-testing/examples/console_logging.py": "ea46877289acb82d",
+    "skills/webapp-testing/examples/element_discovery.py": "d63c89604a22f884",
+    "skills/webapp-testing/examples/static_html_automation.py": "9d533aafb875ee3a",
+    "skills/webapp-testing/scripts/with_server.py": "b0dcf4918935b795"
+  }
+}

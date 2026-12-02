@@ -1,0 +1,21 @@
+{
+  "source": "differential-review",
+  "repo": "https://github.com/trailofbits/skills",
+  "author": "Trail of Bits",
+  "licence": "CC-BY-SA-4.0",
+  "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+  "pinnedAt": "2026-12-01",
+  "files": {
+    "LICENSE": "7abe19ec9bb73b36",
+    "README.md": "b1fcfb0c225a31fb",
+    "skills/differential-review/SKILL.md": "f9af6a8193fc1a9f",
+    "skills/differential-review/adversarial.md": "3cb823f38c6e551c",
+    "skills/differential-review/agents/openai.yaml": "0279d56f88dc1a04",
+    "skills/differential-review/assets/trail-of-bits-mark.svg": "4bf74c789b38dcf6",
+    "skills/differential-review/methodology.md": "16b335d24cf2145e",
+    "skills/differential-review/patterns.md": "52abb18abbc73502",
+    "skills/differential-review/reporting.md": "0016876dc6f158e9",
+    "agents/adversarial-modeler.md": "f7be8413601990ce",
+    "commands/diff-review.md": "a19aa3c86e34d223"
+  }
+}

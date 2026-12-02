@@ -1,0 +1,7 @@
+{
+  "id": "agent-code-reviewer",
+  "label": "Code reviewer agent",
+  "group": "Agents",
+  "plugin": "core",
+  "description": "Read-only reviewer with a per-branch findings ledger, so re-reviews only check what changed."
+}

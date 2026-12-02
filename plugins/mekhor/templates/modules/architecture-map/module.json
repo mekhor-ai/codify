@@ -1,0 +1,11 @@
+{
+  "id": "architecture-map",
+  "label": "Architecture map",
+  "group": "Codebase & architecture",
+  "plugin": [
+    "core",
+    "docs"
+  ],
+  "default": true,
+  "description": "A configurable, evidence-backed map of the org's repos (routes, events, RPC, tables, URL settings, manual edges) that planning and debugging skills query."
+}

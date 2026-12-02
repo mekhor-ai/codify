@@ -1,0 +1,23 @@
+{
+  "source": "emil",
+  "repo": "https://github.com/emilkowalski/skills",
+  "author": "Emil Kowalski",
+  "licence": "MIT",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "pinnedAt": "2026-12-01",
+  "files": {
+    "LICENSE": "4ff5bdb7887ec143",
+    "skills/emil-design-eng/SKILL.md": "cdbfe467e6c9a494",
+    "skills/apple-design/SKILL.md": "7fbacf928637e136",
+    "skills/review-animations/SKILL.md": "9ceb5072ce5d5e51",
+    "skills/review-animations/STANDARDS.md": "2d2c28e9fe98dd55",
+    "skills/improve-animations/AUDIT.md": "90312d201cd8ce7d",
+    "skills/improve-animations/PLAN-TEMPLATE.md": "e25250c49937e183",
+    "skills/improve-animations/SKILL.md": "632be90e04261192",
+    "skills/break-ui/CATALOG.md": "80522dcc81039bf3",
+    "skills/break-ui/SKILL.md": "fb126d176f3b6bf7",
+    "skills/choreograph/RECIPES.md": "c256ff760f42d905",
+    "skills/choreograph/SKILL.md": "0a6802bb2fd5a399",
+    "skills/animation-performance/SKILL.md": "6481e7a611b54c0d"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "stack-dotnet",
+  "label": ".NET pack",
+  "group": "Stack packs",
+  "plugin": "stack",
+  "stack": "dotnet",
+  "default": true,
+  "description": ".NET rules (C# style, async, EF Core, tests) injected on edit, and a format/debug-artifact check on changed files before Claude finishes.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "script": "verify_dotnet.py",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "org.name": "Sample Org",
+  "org.prefix": "sample",
+  "org.owner": "Platform Team",
+  "org.repoUrl": "https://github.com/example/sample-marketplace",
+  "org.help": "#dev-tools on Slack",
+  "roles": [
+    "developers",
+    "business",
+    "ba_po",
+    "architects",
+    "qa",
+    "ops"
+  ],
+  "artifacts": [
+    "brd",
+    "frd",
+    "tech_plan",
+    "release_notes"
+  ],
+  "repoShape": "many",
+  "autonomy.requirements": "file",
+  "autonomy.build": "gated",
+  "autonomy.pr": "ready",
+  "autonomy.trackerWrites": "ask",
+  "tracker.type": "jira",
+  "tracker.site": "example.atlassian.net",
+  "tracker.projects": [
+    {
+      "key": "ORD",
+      "name": "Orders",
+      "scope": "Checkout, order lifecycle and returns"
+    },
+    {
+      "key": "PAY",
+      "name": "Payments",
+      "scope": "Invoicing, rates and settlements"
+    }
+  ],
+  "scm.host": "github",
+  "scm.org": "example",
+  "scm.defaultBranch": "main",
+  "scm.branchPattern": "feature/{id}-{slug}",
+  "scm.mergePolicy": "squash",
+  "scm.prTemplate": "## Why\n## What changed\n## How it was tested\n## Risks",
+  "stacks": [
+    "python",
+    "dotnet",
+    "typescript"
+  ],
+  "stackOptions.python.packageManager": "uv",
+  "stackOptions.python.framework": "fastapi",
+  "stackOptions.typescript.framework": "vue",
+  "stackOptions.typescript.packageManager": "pnpm",
+  "enforcement": "strict",
+  "conventions.rules": [
+    {
+      "name": "money",
+      "paths": "**/*.py, **/*.cs, **/*.ts",
+      "body": "Money is always a decimal type with an explicit currency code. Never use floats for amounts. Round only when presenting, using banker's rounding."
+    }
+  ],
+  "workspace.root": "~/code",
+  "workspace.repos": [
+    {
+      "path": "orders-api",
+      "name": "orders",
+      "aliases": [
+        "order-service"
+      ],
+      "kind": "service",
+      "stack": [
+        "dotnet"
+      ],
+      "owner": "team-orders",
+      "description": "Checkout, order lifecycle and events"
+    },
+    {
+      "path": "billing",
+      "name": "billing",
+      "kind": "service",
+      "stack": [
+        "python"
+      ],
+      "owner": "team-pay",
+      "description": "Invoices and payment runs"
+    },
+    {
+      "path": "web",
+      "name": "web",
+      "kind": "frontend",
+      "stack": [
+        "typescript"
+      ],
+      "owner": "team-web",
+      "description": "Customer portal"
+    }
+  ],
+  "comm": [
+    "http",
+    "kafka",
+    "db"
+  ],
+  "architecture.overview": "The web portal calls the orders and billing APIs over HTTP. Orders publishes order.* events on Kafka; billing consumes order.completed to raise invoices.",
+  "workspace.edges": [
+    {
+      "from": "billing",
+      "to": "orders",
+      "kind": "db",
+      "name": "reads the orders reporting replica"
+    }
+  ],
+  "links": [
+    {
+      "label": "Jira",
+      "url": "https://example.atlassian.net/jira/your-work"
+    },
+    {
+      "label": "Grafana",
+      "url": "https://grafana.example.com"
+    },
+    {
+      "label": "CI",
+      "url": "https://github.com/example/orders-api/actions"
+    }
+  ],
+  "environments": [
+    {
+      "name": "staging",
+      "url": "https://staging.example.com",
+      "notes": "safe to test against"
+    }
+  ],
+  "connectors": [
+    "atlassian"
+  ],
+  "herdr.enabled": true,
+  "herdr.accent": "#ff6a3d",
+  "herdr.background": "#0d1117",
+  "herdr.roots": "~/code"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "guard-commands",
+  "label": "Block destructive commands",
+  "group": "Safety hooks",
+  "plugin": "core",
+  "default": true,
+  "description": "Refuses rm -rf outside build folders, git reset --hard, clean, stash, force push, branch -D, DROP TABLE.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "script": "guard_bash.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

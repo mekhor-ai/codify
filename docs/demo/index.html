@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mekhor AI | Codify demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Marketing demo for screen recordings and the website: one ticket travelling through an org's
+   generated workflow. Black and violet, single dark look. Open this file directly in a browser. */
+:root {
+  --bg: #08070c; --surface: #121019; --raised: #1a1724; --line: #2a2536; --ink: #eeeaf7; --muted: #9b94ad;
+  --violet: #8b5cf6; --violet-hi: #a78bfa; --violet-soft: #241b3d; --gate: #f5a524; --gate-soft: #3a2a10; --human: #b8b2c8; --human-soft: #221f2b;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 75% -10%, #1d1433 0, transparent 60%), var(--bg); color: var(--ink); font: 15px/1.55 var(--body); min-height: 100vh; }
+.page { max-width: 1240px; margin: 0 auto; padding: 64px max(20px, env(safe-area-inset-right, 0px)) 72px max(20px, env(safe-area-inset-left, 0px)); display: grid; gap: 56px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+@media (max-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.brand-row { display: flex; align-items: center; gap: 10px; }
+.eyebrow { margin: 0 0 12px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--violet-hi); }
+h1 { font-family: var(--display); font-size: clamp(38px, 4.8vw, 62px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; max-width: 14ch; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--violet-hi); }
+.lede { color: var(--muted); font-size: 18px; max-width: 54ch; margin: 18px 0 0; }
+
+.term { --t-bg: #0b0a10; --t-bar: #15121d; --t-fg: #e2ddef; --t-dim: #7f7892; --t-ok: #a78bfa; --t-fail: #ff7b8a; --t-gate: #f5a524; --t-map: #7dd3fc;
+  margin: 0; border-radius: 14px; overflow: hidden; background: var(--t-bg); color: var(--t-fg); font-family: var(--mono); box-shadow: 0 30px 80px -30px rgb(139 92 246 / 45%), 0 0 0 1px rgb(167 139 250 / 18%); }
+.term-bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--t-bar); border-bottom: 1px solid rgb(255 255 255 / 6%); font-size: 12px; color: var(--t-dim); }
+.term-dots { display: inline-flex; gap: 6px; }
+.term-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.term-dots i:nth-child(2) { background: #febc2e; } .term-dots i:nth-child(3) { background: #28c840; }
+.term-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-stage { font-family: var(--body); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 20px; background: rgb(139 92 246 / 18%); color: var(--t-ok); white-space: nowrap; transition: background .3s, color .3s; }
+.term-stage.gate { background: rgb(245 165 36 / 16%); color: var(--t-gate); }
+.term-stage:empty { display: none; }
+.term-btn { font: 500 11.5px var(--body); color: var(--t-dim); background: none; border: 1px solid rgb(255 255 255 / 12%); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+.term-btn:hover { color: var(--t-fg); }
+.term-body { height: 360px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; font-size: 12.8px; line-height: 1.5; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px); mask-image: linear-gradient(to bottom, transparent 0, #000 48px); }
+.tl { display: flex; gap: 10px; animation: tl-in .25s ease both; }
+.tl .tm { flex: none; width: 12px; text-align: center; }
+.tl .tt { min-width: 0; overflow-wrap: anywhere; }
+.tl.prompt { color: #fff; margin-top: 8px; } .tl.prompt .tm { color: var(--t-ok); }
+.tl.dim { color: var(--t-dim); } .tl.ok .tm { color: var(--t-ok); }
+.tl.fail .tm, .tl.fail .tt { color: var(--t-fail); }
+.tl.gate { color: var(--t-gate); font-weight: 500; }
+.tl.map .tm { color: var(--t-map); } .tl.map .tt { color: #bfe3f7; }
+.caret { display: inline-block; width: 8px; height: 15px; background: var(--t-ok); align-self: center; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes tl-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+.flow h2 { font-family: var(--display); font-size: 24px; margin: 0 0 22px; }
+.pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; }
+.pipeline::before { content: ""; position: absolute; left: 18px; right: 18px; top: 17px; height: 2px; background: var(--line); }
+.stage { display: flex; flex-direction: column; gap: 10px; padding-right: 12px; }
+.node { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--surface); transition: transform .3s, box-shadow .3s; }
+.node svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ai .node { background: var(--violet); color: #fff; } .gate .node { background: var(--gate); color: #1a1206; } .human .node { background: var(--human-soft); color: var(--human); }
+.stage-name { font-weight: 600; font-size: 14px; } .stage-text { font-size: 12.5px; color: var(--muted); }
+.stage.active .node { transform: scale(1.14); box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px rgb(167 139 250 / 45%); }
+.stage.gate.active .node { box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px rgb(245 165 36 / 45%); }
+.stage.active .stage-name { color: var(--violet-hi); } .stage.gate.active .stage-name { color: var(--gate); }
+.legend { list-style: none; display: flex; gap: 18px; padding: 0; margin: 20px 0 0; font-size: 12.5px; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 7px; } .legend i { width: 12px; height: 12px; border-radius: 50%; }
+@media (max-width: 900px) { .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .pipeline::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div>
+      <p class="eyebrow brand-row"><img src="../assets/icon-64.png" width="36" height="36" alt="mekhor AI"> mekhor AI | Codify</p>
+      <h1>Teach Claude how <em>your</em> organisation ships software.</h1>
+      <p class="lede">Answer questions about your process, your codebase and how far AI should go. mekhor builds your own Claude Code plugins: ticket-to-PR workflows, requirement and design skills, your conventions, guardrails, and a map of your architecture.</p>
+    </div>
+    <figure class="term">
+      <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title">claude · orders</span><span class="term-stage" id="chip"></span><button class="term-btn" id="pause">Pause</button></div>
+      <div class="term-body" id="term" aria-hidden="true"></div>
+    </figure>
+  </section>
+  <section class="flow">
+    <h2>One ticket, from request to release</h2>
+    <ol class="pipeline" id="pipeline"></ol>
+    <ul class="legend"><li><i style="background:var(--violet)"></i>Claude</li><li><i style="background:var(--gate)"></i>Claude + your approval</li><li><i style="background:var(--human-soft)"></i>People</li></ul>
+  </section>
+</main>
+<script>
+// A neutral example org: plugin prefix "org", project key PROJ, repos web / orders / billing.
+const STAGES = [
+  ["Business request", "gate", "Claude drafts, files after your OK"],
+  ["Requirements", "gate", "Claude drafts, files after your OK"],
+  ["Technical design", "gate", "Claude maps the services, the architect decides"],
+  ["Understand the ticket", "ai", "Claude explains it and where it lands"],
+  ["Plan", "gate", "Claude plans, you approve"],
+  ["Build", "gate", "Claude builds test-first after approval"],
+  ["Review", "ai", "Claude reviews every change first"],
+  ["Pull request", "gate", "Claude opens it and answers review comments"],
+  ["Release notes", "ai", "Claude drafts them from merged work"],
+];
+const STEPS = [
+  { stage: "Requirements", cmd: "/org-docs:create-frd PROJ-140", out: [["dim", "Interviewing the product owner: actors, flows, edge cases…"], ["ok", "FRD written: 6 acceptance criteria, filed as PROJ-140"]] },
+  { stage: "Technical design", cmd: "/org-docs:create-tech-plan PROJ-140", out: [["map", "web → orders  GET /orders/{id}  web/src/api/client.ts:12"], ["map", "orders → billing  event order.completed  billing/app/consumers.py:31"], ["ok", "2 work packages with contracts: PROJ-141, PROJ-142"]] },
+  { stage: "Plan", cmd: "/org-core:implement-ticket PROJ-142", out: [["dim", "Branch feature/PROJ-142-eta-on-tracking, from main"], ["dim", "Plan: 5 steps, 3 files, tests first"], ["gate", "Approve to build?"]], answer: "yes" },
+  { stage: "Build", out: [["fail", "test_discount_shown_when_coupon_applied  fails, as expected"], ["dim", "Writing the change…"], ["ok", "14 passed · lint clean · types clean"]] },
+  { stage: "Review", out: [["ok", "code-reviewer: 0 must-fix · 1 should-fix, applied"]] },
+  { stage: "Pull request", cmd: "/org-core:pr-open", out: [["ok", "PR #318 opened, linked to PROJ-142"]] },
+  { stage: "Release notes", cmd: "/org-docs:release-note v2.14", out: [["ok", "Release notes drafted from 12 merged PRs"]] },
+];
+const ICONS = { ai: "M8 9h8a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3zm4-4v4M9 14h.01M15 14h.01", gate: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 9a5 5 0 0 1 10 0m2-8 2 2 4-4", human: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0" };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+const pipe = document.getElementById("pipeline");
+for (const [name, owner, text] of STAGES) {
+  const li = el("li", `stage ${owner}`); li.dataset.stage = name;
+  const node = el("span", "node"); node.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[owner]}"/></svg>`;
+  const body = el("div"); body.append(el("div", "stage-name", name), el("div", "stage-text", text));
+  li.append(node, body); pipe.append(li);
+}
+
+const term = document.getElementById("term"), chip = document.getElementById("chip"), pauseBtn = document.getElementById("pause");
+const MARK = { prompt: "›", ok: "✓", fail: "✗", gate: "?", map: "◆", dim: "·" };
+const owner = (stage) => STAGES.find((s) => s[0] === stage)?.[1] || "ai";
+function line(kind, text) { const r = el("div", `tl ${kind}`); r.append(el("span", "tm", MARK[kind] || ""), el("span", "tt", text)); term.append(r); while (term.children.length > 14) term.firstChild.remove(); }
+function prompt() { const t = el("span", "tt"); const r = el("div", "tl prompt"); r.append(el("span", "tm", "›"), t, el("span", "caret")); term.append(r); return { r, t }; }
+function light(stage) { chip.textContent = stage; chip.className = `term-stage ${owner(stage)}`; pipe.querySelectorAll(".stage").forEach((n) => n.classList.toggle("active", n.dataset.stage === stage)); }
+
+let paused = false;
+pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused ? "Play" : "Pause"; };
+const sleep = async (ms) => { const end = Date.now() + ms; while (Date.now() < end || paused || document.hidden) await new Promise((r) => setTimeout(r, 40)); };
+const type = async (t, text) => { for (const ch of text) { t.textContent += ch; await sleep(20 + Math.random() * 26); } };
+
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (const s of STEPS) { if (s.cmd) line("prompt", s.cmd); s.out.forEach(([k, t]) => line(k, t)); if (s.answer) line("ok", "Approved. Building test-first"); }
+  light("Release notes"); pauseBtn.hidden = true;
+} else (async () => {
+  await sleep(500);
+  for (;;) {
+    term.replaceChildren();
+    for (const s of STEPS) {
+      light(s.stage);
+      if (s.cmd) { const { r, t } = prompt(); await type(t, s.cmd); await sleep(350); r.querySelector(".caret")?.remove(); }
+      for (const [k, text] of s.out) { await sleep(k === "gate" ? 700 : k === "ok" ? 650 : 420); line(k, text); }
+      if (s.answer) { const { r, t } = prompt(); await sleep(900); await type(t, s.answer); await sleep(250); r.querySelector(".caret")?.remove(); line("ok", "Approved. Building test-first"); }
+      await sleep(900);
+    }
+    await sleep(3200);
+  }
+})();
+</script>
+</body>
+</html>

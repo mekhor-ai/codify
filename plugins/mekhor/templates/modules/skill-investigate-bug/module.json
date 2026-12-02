@@ -1,0 +1,11 @@
+{
+  "id": "skill-investigate-bug",
+  "label": "Investigate bug",
+  "group": "Engineering workflows",
+  "plugin": "core",
+  "default": true,
+  "requires": [
+    "agent-debugger"
+  ],
+  "description": "Reproduces a reported bug, finds the root cause with file:line evidence, and proposes a fix with a failing test. Changes nothing without approval."
+}

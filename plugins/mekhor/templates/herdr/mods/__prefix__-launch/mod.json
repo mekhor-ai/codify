@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Open with Claude Code",
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 620, "height": 0.75 },
+  "palette": [
+    {
+      "title": "Open a repo with Claude Code",
+      "command": "mod.open",
+      "args": { "name": "{{prefix}}-launch" },
+      "words": "launch repo folder project claude new space {{prefix}}"
+    }
+  ]
+}

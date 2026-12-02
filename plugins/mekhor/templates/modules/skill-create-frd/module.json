@@ -1,0 +1,7 @@
+{
+  "id": "skill-create-frd",
+  "label": "Create FRD",
+  "group": "Product & docs workflows",
+  "plugin": "docs",
+  "description": "Grills a requirement into a buildable FRD with testable acceptance criteria."
+}

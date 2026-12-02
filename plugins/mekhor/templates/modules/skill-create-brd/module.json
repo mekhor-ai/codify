@@ -1,0 +1,7 @@
+{
+  "id": "skill-create-brd",
+  "label": "Create BRD",
+  "group": "Product & docs workflows",
+  "plugin": "docs",
+  "description": "Turns a raw business request into a structured BRD, then files it."
+}
