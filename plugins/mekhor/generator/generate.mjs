@@ -20,7 +20,7 @@ import { bundles as communityBundles, byId as COMMUNITY_BY_ID, communityDoc } fr
 import { CONNECTORS } from "./questionnaire.mjs";
 import { STACKS, sourceGlobs, stackInfo, stackSlug } from "./stacks.mjs";
 
-export const FRAMEWORK_VERSION = "0.1.0";
+export const FRAMEWORK_VERSION = "0.1.1";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MODULES_DIR = join(ROOT, "templates", "modules");
 const GENERIC_DIR = join(ROOT, "templates", "stack-generic"); // hooks for any language without a hand-written pack

@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Community skills bundled under plugins/mekhor/templates/community/ keep their
-own licences (MIT, Apache-2.0, CC BY-SA 4.0); each folder includes the author's
-licence file and SOURCE.json with the pinned commit.

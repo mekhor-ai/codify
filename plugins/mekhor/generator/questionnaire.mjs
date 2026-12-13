@@ -12,7 +12,7 @@ export { STACKS };
 // Answers are a flat object keyed by question id, e.g. { "org.name": "...", "roles": [...] }.
 
 export const CONNECTORS = {
-  atlassian: { label: "Atlassian (Jira, Confluence)", type: "sse", url: "https://mcp.atlassian.com/v1/sse" },
+  atlassian: { label: "Atlassian (Jira, Confluence)", type: "http", url: "https://mcp.atlassian.com/v2/mcp" },
   linear: { label: "Linear", type: "http", url: "https://mcp.linear.app/mcp" },
   github: { label: "GitHub", type: "http", url: "https://api.githubcopilot.com/mcp/" },
   sentry: { label: "Sentry", type: "http", url: "https://mcp.sentry.dev/mcp" },

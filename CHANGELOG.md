@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- The Atlassian connector uses the current endpoint, `https://mcp.atlassian.com/v2/mcp` (HTTP).
+  The old `v1/sse` endpoint is deprecated and goes away on 2027-03-01. Regenerate to pick it up.
+- `LICENSE` is the plain MIT text, so GitHub recognises it; the note about bundled community
+  skills moved to `NOTICE`.
+
 ## 0.1.0 (first public release)
 
 - Onboarding as a chat interview (`/mekhor:onboard`) or a local dashboard, across 11 sections, with
